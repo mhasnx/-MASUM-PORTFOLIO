@@ -5,9 +5,25 @@ import {
   ArrowDown,
   ArrowRight,
   ArrowUpRight,
+  BarChart3,
+  BrainCircuit,
+  Code2,
+  Database,
   Download,
+  FileSpreadsheet,
+  GitBranch,
+  Globe,
   GraduationCap,
+  Languages,
+  Network,
+  Palette,
+  Search,
+  Sparkles,
+  Terminal,
+  Workflow,
+  Wrench,
 } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import { Suspense } from "react";
 import type { PortfolioProject } from "@/lib/portfolio/types";
 import { ContactForm } from "@/components/forms/contact-form";
@@ -365,27 +381,45 @@ async function HomeContent() {
                 </p>
               </div>
               <div className="skill-category-grid">
-                {content.skillCategories.map((category, categoryIndex) => (
-                  <section
-                    aria-labelledby={`skill-category-${categoryIndex}`}
-                    className="skill-category"
-                    key={category.name}
-                  >
-                    <div className="skill-category-heading">
-                      <span className="skill-number">
-                        {String(categoryIndex + 1).padStart(2, "0")}
-                      </span>
-                      <h3 id={`skill-category-${categoryIndex}`}>
-                        {category.name}
-                      </h3>
-                    </div>
-                    <ul>
-                      {category.skills.map((skill) => (
-                        <li key={skill}>{skill}</li>
-                      ))}
-                    </ul>
-                  </section>
-                ))}
+                {content.skillCategories.map((category, categoryIndex) => {
+                  const CategoryIcon = getSkillCategoryIcon(category.name);
+
+                  return (
+                    <section
+                      aria-labelledby={`skill-category-${categoryIndex}`}
+                      className="skill-category"
+                      key={category.name}
+                    >
+                      <div className="skill-category-heading">
+                        <span className="skill-category-icon" aria-hidden="true">
+                          <CategoryIcon size={17} strokeWidth={1.7} />
+                        </span>
+                        <h3 id={`skill-category-${categoryIndex}`}>
+                          {category.name}
+                        </h3>
+                        <span className="skill-number">
+                          {String(categoryIndex + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                      <ul>
+                        {category.skills.map((skill) => {
+                          const SkillIcon = getSkillIcon(skill);
+
+                          return (
+                            <li key={skill}>
+                              <SkillIcon
+                                aria-hidden="true"
+                                size={14}
+                                strokeWidth={1.7}
+                              />
+                              <span>{skill}</span>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </section>
+                  );
+                })}
               </div>
             </div>
           </section>
@@ -876,4 +910,101 @@ function formatDate(value: string | null): string {
     year: "numeric",
     month: "short",
   }).format(new Date(`${value.slice(0, 10)}T00:00:00`));
+}
+
+function getSkillCategoryIcon(category: string): LucideIcon {
+  const normalized = category.toLowerCase();
+
+  if (normalized.includes("programming")) {
+    return Code2;
+  }
+  if (normalized.includes("frontend")) {
+    return Globe;
+  }
+  if (normalized.includes("backend")) {
+    return Terminal;
+  }
+  if (normalized.includes("database")) {
+    return Database;
+  }
+  if (normalized.includes("tool")) {
+    return Wrench;
+  }
+  if (normalized.includes("network")) {
+    return Network;
+  }
+  if (normalized.includes("marketing") || normalized.includes("data")) {
+    return BarChart3;
+  }
+  if (normalized.includes("language")) {
+    return Languages;
+  }
+
+  return Sparkles;
+}
+
+function getSkillIcon(skill: string): LucideIcon {
+  const normalized = skill.toLowerCase();
+
+  if (
+    normalized.includes("artificial intelligence") ||
+    normalized.includes("machine learning")
+  ) {
+    return BrainCircuit;
+  }
+  if (normalized.includes("network")) {
+    return Network;
+  }
+  if (normalized.includes("database") || normalized.includes("data management")) {
+    return Database;
+  }
+  if (normalized.includes("excel") || normalized.includes("office")) {
+    return FileSpreadsheet;
+  }
+  if (normalized.includes("seo") || normalized.includes("analytics")) {
+    return Search;
+  }
+  if (
+    normalized.includes("language") ||
+    normalized.includes("native") ||
+    normalized.includes("fluent") ||
+    normalized.includes("arabic") ||
+    normalized.includes("bangla") ||
+    normalized.includes("english")
+  ) {
+    return Languages;
+  }
+  if (normalized.includes("figma")) {
+    return Palette;
+  }
+  if (normalized.includes("git")) {
+    return GitBranch;
+  }
+  if (
+    normalized.includes("software engineering") ||
+    normalized.includes("object-oriented")
+  ) {
+    return Workflow;
+  }
+  if (
+    normalized.includes("html") ||
+    normalized.includes("css") ||
+    normalized.includes("react")
+  ) {
+    return Globe;
+  }
+  if (normalized.includes("python")) {
+    return Terminal;
+  }
+  if (
+    normalized.includes("javascript") ||
+    normalized.includes("data structures")
+  ) {
+    return Code2;
+  }
+  if (normalized === "c" || normalized === "c++" || normalized === "c#") {
+    return Code2;
+  }
+
+  return Sparkles;
 }

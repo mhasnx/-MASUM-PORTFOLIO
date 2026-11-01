@@ -1472,14 +1472,28 @@ dialog:focus-visible {
 
 .skill-category-heading {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 14px;
+}
+
+.skill-category-icon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--line);
+  color: var(--ink);
 }
 
 .skill-category-heading h3 {
   margin: 0;
   font-size: 13px;
   font-weight: 500;
+}
+
+.skill-category-heading .skill-number {
+  margin-left: auto;
 }
 
 .skill-category ul,
@@ -1496,10 +1510,18 @@ dialog:focus-visible {
 .skill-category li,
 .service-deliverables li,
 .project-tool-list li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   padding: 7px 9px;
   border: 1px solid var(--line);
   color: var(--muted);
   font-size: 10px;
+}
+
+.skill-category li svg {
+  flex: 0 0 auto;
+  color: var(--ink);
 }
 
 .service-grid {
