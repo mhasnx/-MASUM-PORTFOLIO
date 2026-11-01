@@ -308,6 +308,7 @@ insert into public.projects (
   description,
   category,
   tools,
+  external_url,
   source_url,
   featured,
   status,
@@ -318,13 +319,14 @@ values
     'Personal Portfolio Website',
     'personal-portfolio-website',
     'A personal portfolio site built with HTML, CSS, and JavaScript.',
-    'A static personal web portfolio built with HTML, CSS, and JavaScript. The repository is now named basicdv; its public page contains experience and impact claims that need owner review, so no live-demo link is shown.',
+    'A static personal web portfolio built with HTML, CSS, and JavaScript. The repository is now named basicdv; its public page contains experience and impact claims that need owner review.',
     'Web Development',
     array['HTML', 'CSS', 'JavaScript'],
+    'https://masum-portfolio-tawny.vercel.app/',
     'https://github.com/mhasnx/basicdv',
     true,
     'published',
-    1
+    2
   ),
   (
     'Lost and Found Database System',
@@ -333,10 +335,11 @@ values
     'The public repository contains missing- and found-person report forms, record detail pages, and PHP queries that list stored records. A live deployment has not been verified.',
     'Web Development',
     array['PHP', 'HTML', 'CSS', 'SQL'],
+    null,
     'https://github.com/mhasnx/lost-and-found-database-',
     true,
     'published',
-    2
+    5
   ),
   (
     'ShieldLayer WAF',
@@ -345,38 +348,60 @@ values
     'The public repository contains PHP MVC routing and controllers, tenant and role middleware, security-scanning and rate-limit services, and a database-backed application structure. Security effectiveness and production readiness have not been independently verified.',
     'Software Development',
     array['PHP', 'MySQL/MariaDB', 'Composer', 'Docker'],
+    null,
     'https://github.com/mhasnx/shieldlayer-waf',
     true,
     'published',
+    6
+  ),
+  (
+    'Amar Hisab',
+    'amar-hisab',
+    'A live web project, with more details to be added.',
+    null,
+    'Web Development',
+    '{}',
+    'https://amar-hisab-kohl.vercel.app/',
+    null,
+    true,
+    'published',
     3
+  ),
+  (
+    'JibonJotno BD',
+    'jibonjotno-bd',
+    'A live web project, with more details to be added.',
+    null,
+    'Web Development',
+    '{}',
+    'https://jibonjotno-bd.vercel.app/',
+    null,
+    true,
+    'published',
+    4
+  ),
+  (
+    'KrishiBazaar',
+    'krishibazaar',
+    'A digital agriculture marketplace interface for browsing crop listings by category and region.',
+    'A localized marketplace interface with crop search, category and Bangladesh division browsing, farmer and origin details, and a shopping cart. Checkout and backend behavior have not been independently verified.',
+    'Web Development',
+    array['Next.js', 'React', 'Tailwind CSS'],
+    'https://krishibazaar-frontend-v5rd-pvf59s22m.vercel.app/',
+    null,
+    true,
+    'published',
+    1
   )
-on conflict (slug) do nothing;
-
-insert into public.projects (
-  title,
-  slug,
-  summary,
-  description,
-  category,
-  tools,
-  external_url,
-  featured,
-  status,
-  display_order
 )
-values (
-  'KrishiBazaar',
+on conflict (slug) do update
+set external_url = excluded.external_url
+where public.projects.slug in (
   'krishibazaar',
-  'A digital agriculture marketplace interface for browsing crop listings by category and region.',
-  'A localized marketplace interface with crop search, category and Bangladesh division browsing, farmer and origin details, and a shopping cart. Checkout and backend behavior have not been independently verified.',
-  'Web Development',
-  array['Next.js', 'React', 'Tailwind CSS'],
-  'https://krishibazaar-frontend.vercel.app',
-  true,
-  'published',
-  4
-)
-on conflict (slug) do nothing;
+  'personal-portfolio-website',
+  'amar-hisab',
+  'jibonjotno-bd'
+);
 
 insert into public.services (
   title,

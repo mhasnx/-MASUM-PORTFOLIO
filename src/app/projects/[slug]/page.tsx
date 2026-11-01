@@ -261,7 +261,6 @@ async function ProjectContent({ params }: ProjectPageProps) {
         footerText={content.footerText}
         logoUrl={content.logoUrl}
         profile={content.profile}
-        resumeUrl={content.resumeUrl}
         showAbout={Boolean(
           content.profile.biography ||
             content.profile.professionalInterests.length > 0 ||

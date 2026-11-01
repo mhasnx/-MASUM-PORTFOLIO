@@ -25,7 +25,7 @@ describe("integrated portfolio content", () => {
     });
   });
 
-  it("includes evidenced repositories and the verified KrishiBazaar deployment", () => {
+  it("includes the provided live demos and evidenced repositories", () => {
     const { projects } = temporaryPortfolioFixtures;
 
     expect(projects.map((project) => project.sourceUrl).filter(Boolean)).toEqual([
@@ -33,10 +33,20 @@ describe("integrated portfolio content", () => {
       "https://github.com/mhasnx/lost-and-found-database-",
       "https://github.com/mhasnx/shieldlayer-waf",
     ]);
+    expect(
+      projects
+        .filter((project) => project.liveUrl)
+        .map((project) => project.liveUrl),
+    ).toEqual([
+      "https://krishibazaar-frontend-v5rd-pvf59s22m.vercel.app/",
+      "https://masum-portfolio-tawny.vercel.app/",
+      "https://amar-hisab-kohl.vercel.app/",
+      "https://jibonjotno-bd.vercel.app/",
+    ]);
     const krishiBazaar = projects.find((project) => project.slug === "krishibazaar");
     expect(krishiBazaar).toMatchObject({
       title: "KrishiBazaar",
-      liveUrl: "https://krishibazaar-frontend.vercel.app",
+      liveUrl: "https://krishibazaar-frontend-v5rd-pvf59s22m.vercel.app/",
       sourceUrl: null,
       tools: ["Next.js", "React", "Tailwind CSS"],
       thumbnailUrl: null,
@@ -81,7 +91,13 @@ describe("integrated portfolio content", () => {
     expect(seed).toContain("'lost-and-found-database-system'");
     expect(seed).toContain("'shieldlayer-waf'");
     expect(seed).toContain("'krishibazaar'");
-    expect(seed).toContain("https://krishibazaar-frontend.vercel.app");
+    expect(seed).toContain("'amar-hisab'");
+    expect(seed).toContain("'jibonjotno-bd'");
+    expect(seed).toContain("https://krishibazaar-frontend-v5rd-pvf59s22m.vercel.app/");
+    expect(seed).toContain("https://masum-portfolio-tawny.vercel.app/");
+    expect(seed).toContain("https://amar-hisab-kohl.vercel.app/");
+    expect(seed).toContain("https://jibonjotno-bd.vercel.app/");
+    expect(seed).toContain("set external_url = excluded.external_url");
     expect(seed).toContain(
       "Checkout and backend behavior have not been independently verified.",
     );

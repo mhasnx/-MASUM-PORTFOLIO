@@ -109,6 +109,14 @@ export function ProjectGallery({ projects }: ProjectGalleryProps) {
                   <Link href={`/projects/${project.slug}`}>{project.title}</Link>
                 </h2>
                 <p>{project.summary}</p>
+                {project.liveUrl ? (
+                  <div className="project-card-links">
+                    <a href={project.liveUrl} rel="noreferrer" target="_blank">
+                      Live demo
+                      <ArrowUpRight aria-hidden="true" size={13} />
+                    </a>
+                  </div>
+                ) : null}
               </div>
             </article>
           ))}

@@ -3,31 +3,44 @@
 ## Regenerate the PDF
 
 The source is [`cv.tex`](./cv.tex). Install a TeX distribution that includes
-`pdflatex` (for example, MiKTeX or TeX Live), then run these commands from the
-repository root in PowerShell:
+`pdflatex`. On Windows, download and install MiKTeX from
+<https://miktex.org/download>, then reopen PowerShell and confirm the compiler
+is available:
+
+```powershell
+pdflatex --version
+```
+
+From the repository root, compile twice:
 
 ```powershell
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=docs docs\cv.tex
 pdflatex -interaction=nonstopmode -halt-on-error -output-directory=docs docs\cv.tex
 ```
 
-The second pass resolves PDF links and references. The output is
-`docs/cv.pdf`. The current development environment did not have a LaTeX
-compiler installed, so this PDF has not yet been generated or validated.
+Run these commands from the repository root after installing MiKTeX or TeX
+Live with `pdflatex`. The second pass resolves PDF links and references. Review
+`docs\cv.pdf`, then copy the approved PDF into the static public directory:
 
-## Publish an approved replacement
+```powershell
+Copy-Item docs\cv.pdf public\cv.pdf
+```
 
-The public `/cv.pdf` route deliberately requires a published resume asset in
-Supabase. Once the PDF has been generated and reviewed, upload it through
-**Admin → Media & resume → Resume assets**, then publish the asset and select
-it in the published site settings if desired. The route then returns a short-
-lived download URL with a user-friendly filename. Do not place a private or
-unreviewed CV in `public/`; doing so would bypass the existing publication
-controls.
+The public copy is served directly at `/cv.pdf`. The repository currently has
+no CV PDF and this environment has no LaTeX compiler, so the download will
+return 404 until the genuine PDF is generated, reviewed, and copied there.
 
-Changing this source does not replace an already published Supabase asset.
+## Add the reviewed static asset
+
+The `/cv.pdf` download is a static public asset and does not use Supabase,
+authentication, or signed URLs. After reviewing the generated PDF, copy it to
+`public/cv.pdf`; visitors can then download it with a friendly filename. Do not
+include an unreviewed or private CV.
 
 The publication citation uses Crossref's IEEE DOI record for the title,
-conference, year, and ten listed authors. No six-author list was present in the
-repository; verify author metadata against the final IEEE record if you have
-another source before changing the citation.
+conference, year, and ten listed authors. A six-author list was previously
+supplied, but its names and source are not available in the repository evidence
+reviewed here. The current CV preserves the ten-author Crossref record, which
+lists MD. Mahmudul Hassan sixth. Do not silently remove authors or replace this
+record; reconcile the lists against the final IEEE record and the supplied
+six-author source before changing the citation.

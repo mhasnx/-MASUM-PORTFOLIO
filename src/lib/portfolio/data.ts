@@ -173,7 +173,7 @@ async function getPublishedPortfolioContent(): Promise<PortfolioContent> {
       .order("display_order"),
     supabase
       .from("site_settings")
-      .select("site_title, default_description, website_url, logo_url, favicon_url, footer_text, theme_default, resume_asset_id")
+      .select("site_title, default_description, website_url, logo_url, favicon_url, footer_text, theme_default")
       .eq("id", 1)
       .eq("is_published", true)
       .maybeSingle(),
@@ -201,27 +201,6 @@ async function getPublishedPortfolioContent(): Promise<PortfolioContent> {
 
   const profile = profileResult.data;
   const settings = settingsResult.data;
-  const resumeQuery = settings?.resume_asset_id
-    ? await supabase
-        .from("resume_assets")
-        .select("storage_path")
-        .eq("id", settings.resume_asset_id)
-        .eq("is_published", true)
-        .maybeSingle()
-    : await supabase
-        .from("resume_assets")
-        .select("storage_path")
-        .eq("is_published", true)
-        .order("display_order")
-        .limit(1)
-        .maybeSingle();
-
-  if (resumeQuery.error) {
-    throw new Error(
-      `Unable to load the published resume: ${resumeQuery.error.message}`,
-    );
-  }
-
   const skillRows = skillsResult.data ?? [];
   const skillCategories = (categoriesResult.data ?? [])
     .map((category) => ({
@@ -291,12 +270,6 @@ async function getPublishedPortfolioContent(): Promise<PortfolioContent> {
     publicationsResult.data ?? [],
     experienceResult.data ?? [],
   );
-
-  let resumeUrl: string | null = null;
-
-  if (resumeQuery.data) {
-    resumeUrl = "/cv.pdf";
-  }
 
   return {
     siteTitle: settings?.site_title ?? temporaryPortfolioFixtures.siteTitle,
@@ -410,7 +383,6 @@ async function getPublishedPortfolioContent(): Promise<PortfolioContent> {
       ...supplementalPortfolioContent,
       ...editorialContent.supplemental,
     },
-    resumeUrl,
   };
 }
 

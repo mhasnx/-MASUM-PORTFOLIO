@@ -194,16 +194,14 @@ async function HomeContent() {
                   {profile.secondaryCtaText || "Explore My Projects"}
                 </a>
               )}
-              {content.resumeUrl ? (
-                <a
-                  className="button button-light"
-                  download="Mahmudul-Hassan-Masum-CV.pdf"
-                  href={content.resumeUrl}
-                >
-                  Download CV
-                  <Download aria-hidden="true" size={15} />
-                </a>
-              ) : null}
+              <a
+                className="button button-light"
+                download="MD-Mahmudul-Hassan-CV.pdf"
+                href="/cv.pdf"
+              >
+                Download CV
+                <Download aria-hidden="true" size={15} />
+              </a>
             </div>
             {profile.socialLinks.length > 0 ? (
               <ul className="hero-social-links" aria-label="Social profiles">
@@ -472,7 +470,7 @@ async function HomeContent() {
               <div className="featured-project-grid">
                 {content.projects
                   .filter((project) => project.featured)
-                  .slice(0, 3)
+                  .slice(0, 4)
                   .map((project, index) => (
                     <ProjectCard project={project} index={index} key={project.id} />
                   ))}
@@ -776,7 +774,6 @@ async function HomeContent() {
         footerText={content.footerText}
         logoUrl={content.logoUrl}
         profile={profile}
-        resumeUrl={content.resumeUrl}
         showAbout={Boolean(
           profile.biography ||
             profile.professionalInterests.length > 0 ||
@@ -829,6 +826,14 @@ function ProjectCard({
           <Link href={`/projects/${project.slug}`}>{project.title}</Link>
         </h3>
         <p>{project.summary}</p>
+        {project.liveUrl ? (
+          <div className="project-card-links">
+            <a href={project.liveUrl} rel="noreferrer" target="_blank">
+              Live demo
+              <ArrowUpRight aria-hidden="true" size={13} />
+            </a>
+          </div>
+        ) : null}
       </div>
     </article>
   );

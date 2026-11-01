@@ -1353,6 +1353,7 @@ dialog:focus-visible {
 
 .hero-image {
   object-fit: cover;
+  object-position: center 18%;
 }
 
 .hero-monogram-frame {
@@ -1751,6 +1752,26 @@ dialog:focus-visible {
   color: var(--muted);
   font-size: 11px;
   line-height: 1.75;
+}
+
+.project-card-links {
+  display: flex;
+  margin-top: 12px;
+}
+
+.project-card-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding-bottom: 4px;
+  border-bottom: var(--border-width) solid var(--line);
+  color: var(--ink);
+  font-size: 10px;
+  transition: gap 180ms ease;
+}
+
+.project-card-links a:hover {
+  gap: 11px;
 }
 
 .projects-loading {

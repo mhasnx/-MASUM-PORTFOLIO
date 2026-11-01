@@ -152,5 +152,4 @@ export type PortfolioContent = {
   courses: string[];
   achievements: string[];
   supplemental: SupplementalPortfolioContent;
-  resumeUrl: string | null;
 };
