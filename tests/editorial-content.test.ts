@@ -243,8 +243,20 @@ describe("editorial content schema and mapping", () => {
     );
   });
 
-  it("keeps starter seeding insert-only on all conflicting rows", () => {
-    const conflictClauses = [...seed.matchAll(/on conflict\b[\s\S]*?;/gi)].map(
+  it("keeps starter seeding insert-only except for supplied project demo URLs", () => {
+    const projectUrlSync = seed.match(
+      /on conflict \(slug\) do update\s+set external_url = excluded\.external_url\s+where public\.projects\.slug in \([\s\S]*?\);/i,
+    );
+
+    expect(projectUrlSync).not.toBeNull();
+
+    const insertOnlySeed = seed.replace(
+      projectUrlSync?.[0] ?? "",
+      "on conflict (slug) do nothing;",
+    );
+    const conflictClauses = [
+      ...insertOnlySeed.matchAll(/on conflict\b[\s\S]*?;/gi),
+    ].map(
       ([clause]) => clause,
     );
 
@@ -252,7 +264,7 @@ describe("editorial content schema and mapping", () => {
     expect(conflictClauses.every((clause) => /do nothing/i.test(clause))).toBe(
       true,
     );
-    expect(seed).not.toMatch(/update\s+public\./i);
+    expect(insertOnlySeed).not.toMatch(/update\s+public\./i);
     expect(seed).toContain("2023–Present");
     expect(seed).toContain("11490554");
   });
