@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { AdminCms } from "./cms";
 import { getAdminCmsData, getAdminOverview } from "@/lib/admin/data";
 import { getSupabasePublicConfig } from "@/lib/supabase/config";
@@ -8,7 +9,7 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AdminPage() {
+async function AdminContent() {
   if (!getSupabasePublicConfig()) {
     return (
       <main className="admin-page section-shell">
@@ -33,4 +34,18 @@ export default async function AdminPage() {
   ]);
 
   return <AdminCms data={data} overview={overview} />;
+}
+
+export default function AdminPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="admin-page section-shell">
+          <p>Loading administration…</p>
+        </main>
+      }
+    >
+      <AdminContent />
+    </Suspense>
+  );
 }
