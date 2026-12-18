@@ -393,11 +393,11 @@ values
     'published',
     1
   )
-)
+
 on conflict (slug) do update
 set external_url = excluded.external_url
 where public.projects.slug in (
-  'krishibazaar',
+ 'krishibazaar',
   'personal-portfolio-website',
   'amar-hisab',
   'jibonjotno-bd'
