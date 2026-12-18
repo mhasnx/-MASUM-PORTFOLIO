@@ -311,11 +311,12 @@ alter table public.contact_messages enable row level security;
 alter table public.media_assets enable row level security;
 alter table public.resume_assets enable row level security;
 alter table public.project_related enable row level security;
-alter table storage.objects enable row level security;
+-- storage.objects already has RLS enabled on hosted Supabase, and-- altering it fails with "must be owner of table objects" (42501).
 
 create policy "public read published profiles"
   on public.profiles for select to anon, authenticated
   using (is_published);
+
 create policy "admins manage profiles"
   on public.profiles for all to authenticated
   using (public.is_admin()) with check (public.is_admin());
